@@ -8,13 +8,15 @@ interface MainLayoutData {
   content: string;
   pageTitle: unknown;
   page: EleventyPage;
+  // _data/newRelicSnippet.js（_includes/scripts/newrelic.html の中身）
+  newRelicSnippet?: string;
 }
 
 /**
  * layouts/main.njk 相当のレイアウト。
  */
 export function render(data: MainLayoutData): string {
-  const { content, pageTitle, page } = data;
+  const { content, pageTitle, page, newRelicSnippet } = data;
   const relativeUrl = escapeHtml(relativeUrlFilter(page.url));
   const escapedPageTitle = escapeHtml(pageTitle);
   const canonicalUrl = escapeHtml(`${constants.siteUrlStem}${page.url}`);
@@ -40,6 +42,9 @@ export function render(data: MainLayoutData): string {
           gtag('config', '${escapeHtml(constants.globalSiteTagKey)}');
         </script>`
     : '';
+
+  // NewRelic UI からコピーしたスニペットをそのまま埋め込むのでエスケープしない
+  const newRelic = constants.enableNewRelic && newRelicSnippet ? newRelicSnippet : '';
 
   const howToAddSite = constants.howToAddSiteLink
     ? `<p class='ui-text-note'>
@@ -94,6 +99,8 @@ export function render(data: MainLayoutData): string {
     <link rel="alternate" type="application/json" href="${relativeUrl}feeds/feed.json" />
 
     <link rel="stylesheet" type="text/css" href="${relativeUrl}styles/bundle.css" />
+
+    ${newRelic}
 
     ${globalSiteTag}
 
