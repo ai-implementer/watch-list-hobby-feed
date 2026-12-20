@@ -54,7 +54,6 @@ export const FEED_INFO_LIST: FeedInfo[] = createFeedInfoList([
   // --- 旅行・ホテル ---
   ['東京ラグジュアリースタイル', 'https://kuneruasobu1192.jp/feed/'],
   ['ヴォヤージャーズ', 'https://voyageurs.jp/feed/'],
-  ['ステータスカード＆マイル攻略ログ', 'https://babyfirst.jp/feed/'],
   ['PrimeTravel', 'https://jprimetravel.com/feed/'],
   ['Halohalo Travel', 'https://halohalo.space/feed'],
   ['のりたの旅ブログ', 'https://nrtlog.com/feed'],
